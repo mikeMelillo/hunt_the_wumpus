@@ -22,10 +22,9 @@ Modest implementation of hunt the wumpus built to run in the python shell.
 
 - If the player enters a room with the Wumpus, the Wumpus eats the player
 
-
 **Giant Bats 🦇**
 
-- If the player enters a room with the bottomless pit, the player is transported to a random empty room
+- If the player enters a room with a bat, the player is transported to a random empty room
 
 **Bottomless Pits 🕳**
 

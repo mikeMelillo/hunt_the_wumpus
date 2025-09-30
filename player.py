@@ -1,20 +1,25 @@
-from room import Room
+from __future__ import annotations
+from cave import Room
+from entity import Entity
 
-class Player:
+class Player(Entity):
   def __init__(self, name, arrows:int, initial_position: Room):
+    super().__init__(initial_position)
     self.name = name
-    self.position = initial_position
     self.arrows = arrows
     self.is_alive = True
   
   def move(self, desired_room: Room):
     if self.position.is_adjacent(desired_room):
-      self.position = desired_room
+      super().move(desired_room)
       print(f"{self.name} moved into {self.position}.")
     else:
       print(f"You aren't next to {desired_room}!")
   
-  def shoot(self, target_room, wumpus):
+  def in_same_room(self, other:Entity):
+    return self.position.index == other.position.index
+
+  def shoot(self, target_room: Room, wumpus: Entity):
     if self.arrows < 1:
       print("You have no arrows remaining!")
     elif target_room.index in self.position.adjacent_rooms:
@@ -30,8 +35,6 @@ class Player:
         wumpus.missed()
     else:
       print(f"You selected an invalid room")
-    
-    pass
     
 
   def __repr__(self):
