@@ -1,11 +1,13 @@
+from room import Room
+
 class Player:
-  def __init__(self, name, arrows:int, initial_position):
+  def __init__(self, name, arrows:int, initial_position: Room):
     self.name = name
     self.position = initial_position
     self.arrows = arrows
     self.is_alive = True
   
-  def move(self, desired_room):
+  def move(self, desired_room: Room):
     if self.position.is_adjacent(desired_room):
       self.position = desired_room
       print(f"{self.name} moved into {self.position}.")

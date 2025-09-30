@@ -1,0 +1,3 @@
+- implement bats
+- implement pits
+- add special room definitions
