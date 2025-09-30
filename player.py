@@ -17,9 +17,11 @@ class Player:
       print("You have no arrows remaining!")
     elif target_room.index in self.position.adjacent_rooms:
       print(f"Shooting arrow into {target_room}")
-      if wumpus.position.index in target_room.adjacent_rooms:
+      print(f"for debugging... {wumpus.position.index}")
+      if wumpus.position.index == target_room.index:
         self.arrows -= 1
         wumpus.hit()
+        print("A direct hit!")
       else:
         print("Oh no, you missed!")
         self.arrows -= 1

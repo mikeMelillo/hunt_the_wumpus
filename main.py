@@ -107,6 +107,10 @@ def main():
     new_turn(player, wumpus, bats, pits, rooms)
   
   print("The game is over!")
+  if wumpus.is_alive or player.arrows < 1 or not player.is_alive:
+    print(f"You lose! The Wumpus was in {wumpus.position}!")
+  else:
+    print(f"You defeated the Wumpus, you win!!!")
 
 if __name__ == "__main__":
   main()

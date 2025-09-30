@@ -26,4 +26,4 @@ class Room:
     return other_room.index in self.adjacent_rooms
   
   def __repr__(self):
-    return f"{self.name} ({self.index})" 
+    return f"{self.name} ({self.index})"
