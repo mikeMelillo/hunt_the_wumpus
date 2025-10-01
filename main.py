@@ -35,25 +35,25 @@ def new_turn(
       print("You feel a rushing breeze nearby")
   for bat in bats:
     if player.position.is_adjacent(bat.position):
-      print()
+      print("You hear a rustling")
 
   player_choice = input(f"Will you (1) move? or (2) shoot? Enter your choice: ")
   try:
     choice = int(player_choice)
     if choice == 1:
-      room_choice = input(f"Which room will you shoot into? You may choose from {player.position.adjacent_rooms}: ")
+      room_choice = input(f"Which room will you move? You may choose from {player.position.adjacent_rooms}: ")
       new_room = rooms[int(room_choice)]
       player.move(new_room)
     elif choice == 2:
       target_choice = input(f"Which room will you shoot into? You may choose from {player.position.adjacent_rooms}: ")
       target = rooms[int(target_choice)]
-      player.shoot(target, wumpus)
+      player.shoot(target, wumpus, available_rooms)
     else:
       print("Invalid selection.. please enter 1 or 2.")
-      new_turn(player, wumpus, bats, pits, rooms)
+      new_turn(player, wumpus, bats, pits, rooms, available_rooms)
   except ValueError:
     print("Invalid selection.. try again")
-    new_turn(player, wumpus, bats, pits, rooms)
+    new_turn(player, wumpus, bats, pits, rooms, available_rooms)
 
 
 def main():
@@ -106,9 +106,10 @@ def main():
       print(f"Turn {turn_index}, the hunt begins...")
     else:
       print(f"Turn {turn_index}, the hunt continues...")
+      print(f"{player.name} has {player.arrows} arrows remaining.")
     new_turn(player, wumpus, bats, pits, rooms, available_rooms)
   
-  print("The game is over!")
+  print(f"{player}")
   if wumpus.is_alive or player.arrows < 1 or not player.is_alive:
     print(f"You lose! The Wumpus was in {wumpus.position}!")
   else:

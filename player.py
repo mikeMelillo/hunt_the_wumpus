@@ -19,20 +19,20 @@ class Player(Entity):
   def in_same_room(self, other:Entity):
     return self.position.index == other.position.index
 
-  def shoot(self, target_room: Room, wumpus: Entity):
+  def shoot(self, target_room: Room, wumpus: Entity, available_rooms: list[Room]):
     if self.arrows < 1:
       print("You have no arrows remaining!")
     elif target_room.index in self.position.adjacent_rooms:
       print(f"Shooting arrow into {target_room}")
-      print(f"for debugging... {wumpus.position.index}")
       if wumpus.position.index == target_room.index:
         self.arrows -= 1
         wumpus.hit()
         print("A direct hit!")
       else:
-        print("Oh no, you missed!")
+        print("Miss!")
         self.arrows -= 1
-        wumpus.missed()
+        if target_room.is_adjacent(wumpus.position):
+          wumpus.missed(available_rooms)
     else:
       print(f"You selected an invalid room")
     
