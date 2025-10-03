@@ -13,9 +13,6 @@ def new_turn(
     rooms: list[Room],
     available_rooms: list[Room]):
   
-  print(f"{player.name}, you are in {player.position}.")
-  print(f"You may shoot or move. Adjacent rooms: {player.position.adjacent_rooms}")
-
   if player.in_same_room(wumpus):
     wumpus.eat_player(player)
     return None
@@ -27,6 +24,9 @@ def new_turn(
     if player.in_same_room(bat):
       bat.move_player(player, available_rooms)
       return None
+
+  print(f"{player.name}, you are in {player.position}.")
+  print(f"You may shoot or move. Adjacent rooms: {player.position.adjacent_rooms}")
 
   if player.position.is_adjacent(wumpus.position):
     print("You smell something horrid...")

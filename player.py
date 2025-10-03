@@ -1,6 +1,7 @@
 from __future__ import annotations
 from cave import Room
 from entity import Entity
+from wumpus import Wumpus
 
 class Player(Entity):
   def __init__(self, name, arrows:int, initial_position: Room):
@@ -19,15 +20,14 @@ class Player(Entity):
   def in_same_room(self, other:Entity):
     return self.position.index == other.position.index
 
-  def shoot(self, target_room: Room, wumpus: Entity, available_rooms: list[Room]):
+  def shoot(self, target_room: Room, wumpus: Wumpus, available_rooms: list[Room]):
     if self.arrows < 1:
       print("You have no arrows remaining!")
     elif target_room.index in self.position.adjacent_rooms:
       print(f"Shooting arrow into {target_room}")
       if wumpus.position.index == target_room.index:
         self.arrows -= 1
-        wumpus.hit()
-        print("A direct hit!")
+        wumpus.hit(self.position.index, available_rooms)
       else:
         print("Miss!")
         self.arrows -= 1
