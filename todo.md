@@ -1,4 +1,5 @@
 - what should special rooms do?
+- wumpus isn't always moving to a new room
 
 # DONE
 - if player moves into the wumpus room, the next turn starts instead of immediately ending the game

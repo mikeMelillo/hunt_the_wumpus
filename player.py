@@ -2,6 +2,7 @@ from __future__ import annotations
 from cave import Room
 from entity import Entity
 from wumpus import Wumpus
+import random
 import utils
 
 class Player(Entity):
@@ -28,6 +29,13 @@ class Player(Entity):
       utils.print_style(f"Shooting arrow into {target_room}", "INTERACTION")
       if wumpus.position.index == target_room.index:
         self.arrows -= 1
+        roll_shot = random.random() > 0.50
+        if self.position.special == "Coal Mine":
+          if random.random() > 0.50:
+            wumpus.hit(self.position.index, available_rooms)
+          else:
+            utils.print_style("Miss! Your can barely see a thing in here!", "FAILURE")
+            wumpus.missed(available_rooms)
         wumpus.hit(self.position.index, available_rooms)
       else:
         utils.print_style("Miss!", "FAILURE")

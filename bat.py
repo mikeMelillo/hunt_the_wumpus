@@ -1,7 +1,6 @@
 from __future__ import annotations
 import config
-from cave import Room, cave
-from player import Player
+from cave import Room
 from entity import Entity
 import random
 import math

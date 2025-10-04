@@ -5,7 +5,7 @@ import config
 config.DEBUG_MODE = "--debug" in sys.argv
 
 import random
-from cave import Room, cave
+from cave import Room
 from wumpus import Wumpus
 from player import Player
 from bat import Bat
@@ -68,8 +68,8 @@ def main():
     utils.print_style("invalid input, please enter a whole number", "FAILURE")
   
   rooms = []
-  for i in range(len(cave)):
-    new_room = Room(i, cave[i])
+  for i in range(len(config.cave)):
+    new_room = Room(i, config.cave[i])
     rooms.append(new_room)
     if(config.DEBUG_MODE):
       utils.print_style(f"{new_room} added to rooms in cave.", "DEBUG")

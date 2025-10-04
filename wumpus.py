@@ -25,9 +25,14 @@ class Wumpus(Entity):
       utils.print_style("The Wumpus retreats to another room...", "WARNING")
       adjacent_rooms = self.position.adjacent_rooms.copy()
       adjacent_rooms.remove(player_index)
-      new_room_index = adjacent_rooms[ math.floor(random.random() * len(adjacent_rooms)) ]
-      for room in available_rooms:
-        if room.index == new_room_index:
+      random_roll = random.random()
+      adjacent_len = len(adjacent_rooms)
+      new_room_index = adjacent_rooms[ math.floor(random_roll * (adjacent_len-1)) ]
+      if config.DEBUG_MODE:
+        utils.print_style(f"Possible rooms: {adjacent_rooms}", "DEBUG")
+        utils.print_style(f"Random: {random_roll} || Adjacent Length: {adjacent_len} || New Room index: {new_room_index}", "DEBUG")
+      for room in adjacent_rooms:
+        if room == new_room_index:
           self.move(room)
       
   def missed(self, available_rooms: list[Room]):

@@ -30,6 +30,15 @@ Modest implementation of hunt the wumpus built to run in the python shell.
 
 - If the player enters a room with the bottomless pit, the player falls in and loses
 
+**Special Rooms**
+
+- Unlike the original game, this version of HTW has unique rooms that affect the flow of the game.
+- Choose your timing wisely, you can only use each tower once per game!
+- *Palace of Wonders:* Will reveal the current location of the Wumpus
+- *Ruby Spire:* Provides a firey boon to your shots, a hit will deal 2 damage when shot from the spire!
+- *Emerald Temple:* Who knows what?
+- *Coal Mine:* The darkest room in the cave, you will only be 50% accurate when shooting from here!
+
 ### Turns
 
 Each turn the player can either walk into an adjacent room or shoot into an adjacent room.
