@@ -1,9 +1,16 @@
+from __future__ import annotations
+import sys
+import config
+
+config.DEBUG_MODE = "--debug" in sys.argv
+
 import random
-from player import Player
+from cave import Room, cave
 from wumpus import Wumpus
+from player import Player
 from bat import Bat
 from pit import Pit
-from cave import Room, cave
+import utils
 
 def new_turn(
     player:Player,
@@ -13,65 +20,59 @@ def new_turn(
     rooms: list[Room],
     available_rooms: list[Room]):
   
-  if player.in_same_room(wumpus):
-    wumpus.eat_player(player)
-    return None
-  for pit in pits:
-    if player.in_same_room(pit):
-      pit.player_fell_in(player)
-      return None
-  for bat in bats:
-    if player.in_same_room(bat):
-      bat.move_player(player, available_rooms)
-      return None
-
-  print(f"{player.name}, you are in {player.position}.")
-  print(f"You may shoot or move. Adjacent rooms: {player.position.adjacent_rooms}")
+  utils.print_style(f"{player.name}, you are in {player.position}.", "USER_INPUT")
+  utils.print_style(f"You may shoot or move. Adjacent rooms: {player.position.adjacent_rooms}", "USER_INPUT")
 
   if player.position.is_adjacent(wumpus.position):
-    print("You smell something horrid...")
+    utils.print_style(f"You smell something horrid...", "WARNING")
   for pit in pits:
     if player.position.is_adjacent(pit.position):
-      print("You feel a rushing breeze nearby")
+      utils.print_style(f"You feel a rushing breeze nearby", "WARNING")
   for bat in bats:
     if player.position.is_adjacent(bat.position):
-      print("You hear a rustling")
+      utils.print_style(f"You hear a rustling", "WARNING")
 
-  player_choice = input(f"Will you (1) move? or (2) shoot? Enter your choice: ")
+  player_choice = input(f"{utils.styles["SPECIAL"]}Will you (1) move? or (2) shoot? Enter your choice: {utils.styles["USER_INPUT"]}")
   try:
     choice = int(player_choice)
     if choice == 1:
-      room_choice = input(f"Which room will you move? You may choose from {player.position.adjacent_rooms}: ")
+      room_choice = input(f"{utils.styles["SPECIAL"]}Which room will you move? You may choose from {utils.styles["USER_INPUT"]}{player.position.adjacent_rooms}: {utils.styles["RESET"]}")
       new_room = rooms[int(room_choice)]
       player.move(new_room)
+      return None
     elif choice == 2:
-      target_choice = input(f"Which room will you shoot into? You may choose from {player.position.adjacent_rooms}: ")
+      target_choice = input(f"{utils.styles["SPECIAL"]}Which room will you shoot into? You may choose from {utils.styles["USER_INPUT"]}{player.position.adjacent_rooms}: {utils.styles["RESET"]}")
       target = rooms[int(target_choice)]
       player.shoot(target, wumpus, available_rooms)
+      return None
     else:
-      print("Invalid selection.. please enter 1 or 2.")
+      utils.print_style(f"Invalid selection.. please enter 1 or 2.", "FAILURE")
       new_turn(player, wumpus, bats, pits, rooms, available_rooms)
+      return None
   except ValueError:
-    print("Invalid selection.. try again")
+    utils.print_style("Invalid selection.. try again", "FAILURE")
     new_turn(player, wumpus, bats, pits, rooms, available_rooms)
 
 
 def main():
-  user_name = str(input("Welcome to Hunt the Wumpus! What is your name brave adventurer? "))
-  user_arrows = input("And how many arrows would you like to start with? (default is 5) ")
+  if config.DEBUG_MODE:
+    utils.print_style("----DEBUG MODE ACTIVE----", "DEBUG")
+  user_name = str(input(f"{utils.styles["USER_INPUT"]}Welcome to Hunt the Wumpus! What is your name brave adventurer? {utils.styles["RESET"]}"))
+  user_arrows = input(f"{utils.styles["USER_INPUT"]}And how many arrows would you like to start with? (default is 5) {utils.styles["RESET"]}")
   try:
     arrows = int(user_arrows)
-    print(f"You chose: {arrows}.")
+    utils.print_style(f"You chose: {arrows}.", "INTERACTION")
     if arrows > 5:
-      print("wimp")
+      utils.print_style("wimp", "SPECIAL")
   except ValueError:
-    print("invalid input, please enter a whole number")
+    utils.print_style("invalid input, please enter a whole number", "FAILURE")
   
   rooms = []
   for i in range(len(cave)):
     new_room = Room(i, cave[i])
     rooms.append(new_room)
-    print(f"{new_room} added to rooms in cave.")
+    if(config.DEBUG_MODE):
+      utils.print_style(f"{new_room} added to rooms in cave.", "DEBUG")
 
   available_rooms = rooms.copy()
 
@@ -82,38 +83,58 @@ def main():
 
   bat_room_1 = available_rooms.pop(round(random.random() * (len(available_rooms)-1)))
   bat_1 = Bat(bat_room_1)
-  print(f"Bat 1 is in {bat_1.position}")
   bat_room_2 = available_rooms.pop(round(random.random() * (len(available_rooms)-1)))
   bat_2 = Bat(bat_room_2)
-  print(f"Bat 2 is in {bat_2.position}")
   bats = [bat_1, bat_2]
 
   pit_room_1 = available_rooms.pop(round(random.random() * (len(available_rooms)-1)))
   pit_1 = Pit(pit_room_1)
-  print(f"Pit 1 is in {pit_1.position}")
   pit_room_2 = available_rooms.pop(round(random.random() * (len(available_rooms)-1)))
   pit_2 = Pit(pit_room_2)
-  print(f"Pit 2 is in {pit_2.position}")
   pits = [pit_1, pit_2]
 
-  print(f"{player} ... let the hunt begin!")
+  if config.DEBUG_MODE:
+    utils.print_style(f"Bat 1 is in {bat_1.position}", "DEBUG")
+    utils.print_style(f"Bat 2 is in {bat_2.position}", "DEBUG")
+    utils.print_style(f"Pit 1 is in {pit_1.position}", "DEBUG")
+    utils.print_style(f"Pit 2 is in {pit_2.position}", "DEBUG")
+
+  utils.print_style(f"{player} ... good luck!", "SPECIAL")
 
   turn_index = 0
   while player.is_alive and player.arrows > 0 and wumpus.is_alive:
+    
+    break_while = False
+    if player.in_same_room(wumpus):
+      wumpus.eat_player(player)
+      break_while = True
+    for pit in pits:
+      if player.in_same_room(pit):
+        pit.player_fell_in(player)
+        break_while = True
+    for bat in bats:
+      if player.in_same_room(bat):
+        bat.move_player(player, available_rooms)
+        break
+    
+    if break_while:
+      break
+
     turn_index += 1
-    print(f"I'm a debuggin cheater, the wumpus is in: {wumpus.position}")
     if turn_index == 1:
-      print(f"Turn {turn_index}, the hunt begins...")
+      utils.print_style(f"Turn {turn_index}, the hunt begins...", "SPECIAL")
     else:
-      print(f"Turn {turn_index}, the hunt continues...")
-      print(f"{player.name} has {player.arrows} arrows remaining.")
+      utils.print_style(f"Turn {turn_index}, the hunt continues...", "SPECIAL")
+      utils.print_style(f"{player.name} has {player.arrows} arrows remaining.", "SPECIAL")
+    if config.DEBUG_MODE:
+      utils.print_style(f"{utils.styles["DEBUG"]}I'm a debuggin cheater, the wumpus is in: {wumpus.position}", "DEBUG")
     new_turn(player, wumpus, bats, pits, rooms, available_rooms)
   
-  print(f"{player}")
+  utils.print_style(f"{player}", "SPECIAL")
   if wumpus.is_alive or player.arrows < 1 or not player.is_alive:
-    print(f"You lose! The Wumpus was in {wumpus.position}!")
+    utils.print_style(f"You lose! The Wumpus was in {wumpus.position}!", "FAILURE")
   else:
-    print(f"You defeated the Wumpus, you win!!!")
+    utils.print_style(f"You defeated the Wumpus, you win!!!", "VICTORY")
 
 if __name__ == "__main__":
   main()

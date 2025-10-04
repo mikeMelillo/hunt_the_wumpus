@@ -1,8 +1,10 @@
 from __future__ import annotations
-from cave import Room
+import config
 from entity import Entity
+from cave import Room
 import random
 import math
+import utils
 
 class Wumpus(Entity):
   def __init__(self, initial_position:Room):
@@ -12,15 +14,15 @@ class Wumpus(Entity):
   
   def eat_player(self, player:Entity):
     player.is_alive = False
-    print(f"Oh no, the Wumpus got you!")
+    utils.print_style(f"Oh no, the Wumpus got you!", "FAILURE")
 
   def hit(self, player_index: int, available_rooms: list[Room]):
     self.health -= 1
-    print(f"You hit the wumpus! He has {self.health} remaining health.")
+    utils.print_style(f"You hit the wumpus! He has {self.health} remaining health.", "VICTORY")
     if self.health <= 0:
       self.is_alive = False
     else:     
-      print("The Wumpus retreats to another room...")
+      utils.print_style("The Wumpus retreats to another room...", "WARNING")
       adjacent_rooms = self.position.adjacent_rooms.copy()
       adjacent_rooms.remove(player_index)
       new_room_index = adjacent_rooms[ math.floor(random.random() * len(adjacent_rooms)) ]
@@ -31,14 +33,15 @@ class Wumpus(Entity):
   def missed(self, available_rooms: list[Room]):
     roll_move = random.random() > 0.25
     if roll_move:
-      print("The Wumpus stirred!")
-      print(f"Wumpus will choose from available rooms: {available_rooms}")
+      utils.print_style("The Wumpus stirred!", "WARNING")
       adjacent_rooms = self.position.adjacent_rooms
-      print(f".. and adjacent rooms: {adjacent_rooms}")
+      if config.DEBUG_MODE:
+        utils.print_style(f"Wumpus will choose from available rooms: {available_rooms}", "DEBUG")
+        utils.print_style(f".. and adjacent rooms: {adjacent_rooms}", "DEBUG")
       new_room_index = adjacent_rooms[ math.floor(random.random() * len(adjacent_rooms)) ]
       for room in available_rooms:
         if room.index == new_room_index:
           self.move(room)
-      print("He moved to a new room...")
+      utils.print_style("He moved to a new room...", "WARNING")
     else:
-      print("The Wumpus continues to snore...")
+      utils.print_style("The Wumpus continues to snore...", "SPECIAL")

@@ -2,6 +2,7 @@ from __future__ import annotations
 from cave import Room
 from entity import Entity
 from wumpus import Wumpus
+import utils
 
 class Player(Entity):
   def __init__(self, name, arrows:int, initial_position: Room):
@@ -13,28 +14,28 @@ class Player(Entity):
   def move(self, desired_room: Room):
     if self.position.is_adjacent(desired_room):
       super().move(desired_room)
-      print(f"{self.name} moved into {self.position}.")
+      utils.print_style(f"{self.name} moved into {self.position}.", "INTERACTION")
     else:
-      print(f"You aren't next to {desired_room}!")
+      utils.print_style(f"You aren't next to {desired_room}!", "WARNING")
   
   def in_same_room(self, other:Entity):
     return self.position.index == other.position.index
 
   def shoot(self, target_room: Room, wumpus: Wumpus, available_rooms: list[Room]):
     if self.arrows < 1:
-      print("You have no arrows remaining!")
+      utils.print_style("You have no arrows remaining!", "FAILURE")
     elif target_room.index in self.position.adjacent_rooms:
-      print(f"Shooting arrow into {target_room}")
+      utils.print_style(f"Shooting arrow into {target_room}", "INTERACTION")
       if wumpus.position.index == target_room.index:
         self.arrows -= 1
         wumpus.hit(self.position.index, available_rooms)
       else:
-        print("Miss!")
+        utils.print_style("Miss!", "FAILURE")
         self.arrows -= 1
         if target_room.is_adjacent(wumpus.position):
           wumpus.missed(available_rooms)
     else:
-      print(f"You selected an invalid room")
+      utils.print_style(f"You selected an invalid room", "WARNING")
     
 
   def __repr__(self):
