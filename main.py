@@ -130,10 +130,11 @@ def main():
       utils.print_style(f"{utils.styles["DEBUG"]}I'm a debuggin cheater, the wumpus is in: {wumpus.position}", "DEBUG")
     new_turn(player, wumpus, bats, pits, rooms, available_rooms)
   
-  utils.print_style(f"{player}", "SPECIAL")
   if wumpus.is_alive or player.arrows < 1 or not player.is_alive:
+    utils.print_style(f"{player}", "FAILURE")
     utils.print_style(f"You lose! The Wumpus was in {wumpus.position}!", "FAILURE")
   else:
+    utils.print_style(f"{player}", "VICTORY")
     utils.print_style(f"You defeated the Wumpus, you win!!!", "VICTORY")
 
 if __name__ == "__main__":
