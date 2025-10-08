@@ -11,6 +11,7 @@ class Player(Entity):
     self.name = name
     self.arrows = arrows
     self.is_alive = True
+    self.fire_arrow = False
   
   def move(self, desired_room: Room):
     if self.position.is_adjacent(desired_room):
@@ -29,21 +30,31 @@ class Player(Entity):
       utils.print_style(f"Shooting arrow into {target_room}", "INTERACTION")
       if wumpus.position.index == target_room.index:
         self.arrows -= 1
-        roll_shot = random.random() > 0.50
-        if self.position.special == "Coal Mine":
+        use_fire = self.fire_arrow
+        self.fire_arrow = False
+        if self.position.name == "Coal Mine":
           if random.random() > 0.50:
-            wumpus.hit(self.position.index, available_rooms)
+            if use_fire:
+              utils.print_style("A firey arrow is let loose!", "SPECIAL")
+              wumpus.hit(self.position.index, available_rooms, 2)
+            else:
+              wumpus.hit(self.position.index, available_rooms, 1)
           else:
             utils.print_style("Miss! Your can barely see a thing in here!", "FAILURE")
             wumpus.missed(available_rooms)
-        wumpus.hit(self.position.index, available_rooms)
+        else:
+          if use_fire:
+              utils.print_style("A firey arrow is let loose!", "SPECIAL")
+              wumpus.hit(self.position.index, available_rooms, 2)
+          else:
+            wumpus.hit(self.position.index, available_rooms, 1)
       else:
         utils.print_style("Miss!", "FAILURE")
         self.arrows -= 1
         if target_room.is_adjacent(wumpus.position):
           wumpus.missed(available_rooms)
     else:
-      utils.print_style(f"You selected an invalid room", "WARNING")
+      utils.print_style(f"You selected an invalid room", "FAILURE")
     
 
   def __repr__(self):

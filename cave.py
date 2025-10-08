@@ -1,20 +1,11 @@
 from __future__ import annotations
 import random
-from enum import Enum
-
-
-class RoomType(Enum):
-  DINGY_CAVERN = 0
-  RUBY_SPIRE = 1
-  HALL_OF_MIRRORS = 2
-  EMERALD_PALACE = 3
-  AZURE_TEMPLE = 4
+import utils
 
 special_room_names = [
   "Palace of Wonders",
   "Ruby Spire",
   "Emerald Temple",
-  "Coal Mine"
 ]
 
 default_room_name = "Dark, Dingy Cavern"
@@ -28,9 +19,9 @@ class Room:
     self.index = index
     self.adjacent_rooms = neighbors
     self.charged = False
-    self.special = None
     if assign_special_name() and len(special_room_names) > 0:
       self.name = special_room_names.pop()
+      self.charged = True
     else:
       self.name = default_room_name
 
@@ -39,3 +30,25 @@ class Room:
   
   def __repr__(self):
     return f"{self.name} ({self.index})"
+  
+  def call_special(self, player, wumpus):
+    if self.name == None:
+      utils.print_style(f"{self} has no special properties", "FAILURE")
+      return None
+    if not self.charged:
+      utils.print_style(f"{self} is no longer charged...", "FAILURE")
+      return None
+    match self.name:
+      case "Palace of Wonders":
+        utils.print_style(f"The wumpus is currently in {wumpus.position}", "INTERACTION")
+        pass
+      case "Ruby Spire":
+        utils.print_style(f"You next arrow is dipped in flame, strike the beast!", "INTERACTION")
+        player.fire_arrow = True
+        pass
+      case "Emerald Temple":
+        utils.print_style(f"Look dawg I ain't figured this one out yet", "INTERACTION")
+        pass
+    
+    self.charged = False
+    return None

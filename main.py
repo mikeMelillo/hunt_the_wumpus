@@ -5,7 +5,7 @@ import config
 config.DEBUG_MODE = "--debug" in sys.argv
 
 import random
-from cave import Room
+from cave import Room, default_room_name
 from wumpus import Wumpus
 from player import Player
 from bat import Bat
@@ -31,8 +31,15 @@ def new_turn(
   for bat in bats:
     if player.position.is_adjacent(bat.position):
       utils.print_style(f"You hear a rustling", "WARNING")
+  
+  if config.DEBUG_MODE:
+    utils.print_style(f"Player is in: {player.position.name}", "DEBUG")
 
-  player_choice = input(f"{utils.styles["SPECIAL"]}Will you (1) move? or (2) shoot? Enter your choice: {utils.styles["USER_INPUT"]}")
+  if player.position.name != default_room_name:
+    utils.print_style(f"You are in {player.position.name}. You may choose to use it's special ability, if it hasn't been already used.", "SPECIAL")
+    player_choice = input(f"{utils.styles["SPECIAL"]}Will you (1) move, (2) shoot, or (3) invoke the room's power? Enter your choice: {utils.styles["USER_INPUT"]}")
+  else:
+    player_choice = input(f"{utils.styles["SPECIAL"]}Will you (1) move? or (2) shoot? Enter your choice: {utils.styles["USER_INPUT"]}")
   try:
     choice = int(player_choice)
     if choice == 1:
@@ -45,12 +52,18 @@ def new_turn(
       target = rooms[int(target_choice)]
       player.shoot(target, wumpus, available_rooms)
       return None
+    elif choice == 3 and player.position.name != default_room_name:
+      if config.DEBUG_MODE:
+        utils.print_style(f"Special room call for: {player.position}, it is {player.position.charged} and has {player.position.name}", "DEBUG")
+      player.position.call_special(player, wumpus)
     else:
       utils.print_style(f"Invalid selection.. please enter 1 or 2.", "FAILURE")
       new_turn(player, wumpus, bats, pits, rooms, available_rooms)
       return None
   except ValueError:
     utils.print_style("Invalid selection.. try again", "FAILURE")
+    if config.DEBUG_MODE:
+      utils.print_style(ValueError, "DEBUG")
     new_turn(player, wumpus, bats, pits, rooms, available_rooms)
 
 
