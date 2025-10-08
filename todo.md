@@ -4,6 +4,7 @@
 - Write tests for each class
 - Reorg code to src/ and /tests
 - Refactor classes to un-nest some callback hell
+- Fire arrow should lose charge after a miss
 
 
 
