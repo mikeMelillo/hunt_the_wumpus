@@ -1,16 +1,16 @@
 from __future__ import annotations
 import sys
-import src.config as config
+import config
 
 config.DEBUG_MODE = "--debug" in sys.argv
 
 import random
-from src.cave import Room, default_room_name
-from src.wumpus import Wumpus
-from src.player import Player
-from src.bat import Bat
-from src.pit import Pit
-import src.utils as utils
+from cave import Room, default_room_name
+from wumpus import Wumpus
+from player import Player
+from bat import Bat
+from pit import Pit
+import utils
 
 def new_turn(
     player:Player,
