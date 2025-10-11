@@ -24,6 +24,9 @@ class Wumpus(Entity):
     else:     
       utils.print_style("The Wumpus retreats to another room...", "WARNING")
       random_roll = random.random()
+      for i in range(len(available_rooms)):
+        if i == player_index:
+          available_rooms.pop(i)
       available_len = len(available_rooms)
       new_room = available_rooms[ math.floor(random_roll * (available_len-1)) ]
       if config.DEBUG_MODE:

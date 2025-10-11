@@ -2,6 +2,8 @@
 
 Modest implementation of hunt the wumpus built to run in the python shell.
 
+Run with --debug to see test output
+
 ## Rules of the Game
 
 ### Basics

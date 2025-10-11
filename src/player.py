@@ -2,7 +2,6 @@ from __future__ import annotations
 from cave import Room
 from entity import Entity
 from wumpus import Wumpus
-import random
 import utils
 
 class Player(Entity):
