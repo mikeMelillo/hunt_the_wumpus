@@ -26,28 +26,18 @@ class Player(Entity):
   def shoot(self, target_room: Room, wumpus: Wumpus, available_rooms: list[Room]):
     if self.arrows < 1:
       utils.print_style("You have no arrows remaining!", "FAILURE")
+      pass
     elif target_room.index in self.position.adjacent_rooms:
       utils.print_style(f"Shooting arrow into {target_room}", "INTERACTION")
       if wumpus.position.index == target_room.index:
         self.arrows -= 1
         use_fire = self.fire_arrow
         self.fire_arrow = False
-        if self.position.name == "Coal Mine":
-          if random.random() > 0.50:
-            if use_fire:
-              utils.print_style("A firey arrow is let loose!", "SPECIAL")
-              wumpus.hit(self.position.index, available_rooms, 2)
-            else:
-              wumpus.hit(self.position.index, available_rooms, 1)
-          else:
-            utils.print_style("Miss! Your can barely see a thing in here!", "FAILURE")
-            wumpus.missed(available_rooms)
+        if use_fire:
+            utils.print_style("A fiery arrow is let loose!", "SPECIAL")
+            wumpus.hit(self.position.index, available_rooms, 2)
         else:
-          if use_fire:
-              utils.print_style("A firey arrow is let loose!", "SPECIAL")
-              wumpus.hit(self.position.index, available_rooms, 2)
-          else:
-            wumpus.hit(self.position.index, available_rooms, 1)
+          wumpus.hit(self.position.index, available_rooms, 1)
       else:
         utils.print_style("Miss!", "FAILURE")
         self.arrows -= 1

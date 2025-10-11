@@ -55,7 +55,7 @@ def new_turn(
     elif choice == 3 and player.position.name != default_room_name:
       if config.DEBUG_MODE:
         utils.print_style(f"Special room call for: {player.position}, it is {player.position.charged} and has {player.position.name}", "DEBUG")
-      player.position.call_special(player, wumpus)
+      player.position.call_special(player, wumpus, pits)
     else:
       utils.print_style(f"Invalid selection.. please enter 1 or 2.", "FAILURE")
       new_turn(player, wumpus, bats, pits, rooms, available_rooms)
@@ -81,13 +81,18 @@ def main():
     utils.print_style("invalid input, please enter a whole number", "FAILURE")
   
   rooms = []
+  normal_rooms = []
   for i in range(len(config.cave)):
     new_room = Room(i, config.cave[i])
     rooms.append(new_room)
+    if new_room.name == default_room_name:
+      normal_rooms.append(new_room)
     if(config.DEBUG_MODE):
       utils.print_style(f"{new_room} added to rooms in cave.", "DEBUG")
 
-  available_rooms = rooms.copy()
+  available_rooms = normal_rooms.copy()
+  if(config.DEBUG_MODE):
+    utils.print_style(normal_rooms, "DEBUG")
 
   player = Player(user_name, arrows, available_rooms.pop(0))
   
@@ -124,7 +129,8 @@ def main():
     for pit in pits:
       if player.in_same_room(pit):
         pit.player_fell_in(player)
-        break_while = True
+        if not player.is_alive:
+          break_while = True
     for bat in bats:
       if player.in_same_room(bat):
         bat.move_player(player, available_rooms)
@@ -143,12 +149,15 @@ def main():
       utils.print_style(f"{utils.styles["DEBUG"]}I'm a debuggin cheater, the wumpus is in: {wumpus.position}", "DEBUG")
     new_turn(player, wumpus, bats, pits, rooms, available_rooms)
   
-  if wumpus.is_alive or player.arrows < 1 or not player.is_alive:
+  if not wumpus.is_alive and player.is_alive:
+    utils.print_style(f"{player}", "VICTORY")
+    utils.print_style(f"You defeated the Wumpus, you win!!!", "VICTORY")
+  elif wumpus.is_alive or player.arrows < 1 or not player.is_alive:
     utils.print_style(f"{player}", "FAILURE")
     utils.print_style(f"You lose! The Wumpus was in {wumpus.position}!", "FAILURE")
   else:
-    utils.print_style(f"{player}", "VICTORY")
-    utils.print_style(f"You defeated the Wumpus, you win!!!", "VICTORY")
+    utils.print_style("I don't even know how you got here... don't do that please. You'll make the wumpus sad.", "SPECIAL")
+    
 
 if __name__ == "__main__":
   main()
