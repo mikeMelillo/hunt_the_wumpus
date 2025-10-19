@@ -2,6 +2,8 @@
 
 Modest implementation of hunt the wumpus built to run in the python shell.
 
+Run with `uv run main.py` because I haven't learned how to package these as distributable packages yet. Maybe next time.
+
 Run with --debug to see test output
 
 ## Rules of the Game
@@ -38,8 +40,7 @@ Run with --debug to see test output
 - Choose your timing wisely, you can only use each tower once per game!
 - *Palace of Wonders:* Will reveal the current location of the Wumpus
 - *Ruby Spire:* Provides a firey boon to your shots, a hit will deal 2 damage when shot from the spire!
-- *Emerald Temple:* Who knows what?
-- *Coal Mine:* The darkest room in the cave, you will only be 50% accurate when shooting from here!
+- *Emerald Temple:* Covers up the pits and allows you to walk over them
 
 ### Turns
 
