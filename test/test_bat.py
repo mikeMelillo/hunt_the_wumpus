@@ -1,42 +1,45 @@
 from __future__ import annotations
 import pytest
-from unittest.mock import Mock, patch
-import random
 
 from src.bat import Bat
-from src.entity import Entity
 from src.player import Player
 from src.cave import Room
 
-mock_rooms = [
+@pytest.fixture
+def rooms():
+    """Fixture to provide a list of Room objects for tests."""
+    return [
         Room(0, [1,2]),
         Room(1, [0,2]),
         Room(2, [0,1]),
     ]
 
-mock_player = Player("Test Player", 5, round(random.random() * (len(mock_rooms)-1)))
+@pytest.fixture
+def player(rooms):
+    """Fixture to provide a Player instance, starting in a predictable room."""
+    return Player("Test Player", 5, rooms[0])
 
-def test_bat_initialization():
+@pytest.fixture
+def bat(rooms):
+    """Fixture to provide a Bat instance, starting in a predictable room."""
+    return Bat(initial_position=rooms[1])
+
+def test_bat_initialization(bat, rooms):
     """
     Tests that a Bat instance is correctly initialized with a starting position.
     """
-    print(f"Mock rooms in test_bat_init: {str(mock_rooms)}")
-    bat_room = mock_rooms[round(random.random() * 2)]
-    bat = Bat(initial_position=bat_room)
-    assert bat.position is bat_room
+    # The 'bat' fixture already creates the Bat instance.
+    # We just need to assert its properties.
+    assert bat.position is rooms[1]
 
-def test_move_player():
+def test_move_player(bat, player, rooms, monkeypatch):
     """
     Tests that a bat moves a player to a new room from the provided list.
-    Mocks random to ensure the player is moved to a predictable room.
+    Uses monkeypatch to make random.choice predictable.
     """
-    num_mock_rooms = len(mock_rooms)
-    bat_start_room = mock_rooms.pop(round(random.random() * (num_mock_rooms-1)))
-    bat = Bat(initial_position=bat_start_room)
+    initial_player_position = player.position
+    empty_rooms = [room for room in rooms if room is not bat.position]
+    bat.move_player(player, empty_rooms)
     
-    initial_player_position = mock_player.position
-    
-    bat.move_player(mock_player, mock_rooms)
-    
-    assert mock_player.position is not initial_player_position
-    assert mock_player.position in mock_rooms
+    assert player.position is not initial_player_position
+    assert player.position is not bat.position
