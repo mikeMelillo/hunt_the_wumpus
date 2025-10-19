@@ -1,6 +1,6 @@
 from __future__ import annotations
 import random
-import utils as utils
+import src.utils as utils
 
 special_room_names = [
   "Palace of Wonders",

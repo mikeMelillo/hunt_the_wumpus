@@ -1,10 +1,10 @@
 from __future__ import annotations
-import config
-from entity import Entity
-from cave import Room
+import src.config as config
+from src.entity import Entity
+from src.cave import Room
 import random
 import math
-import utils
+import src.utils as utils
 
 class Wumpus(Entity):
   def __init__(self, initial_position:Room):

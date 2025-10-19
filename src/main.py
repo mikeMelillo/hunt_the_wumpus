@@ -1,6 +1,6 @@
 from __future__ import annotations
 import sys
-import config
+import src.config as config
 
 config.DEBUG_MODE = "--debug" in sys.argv
 

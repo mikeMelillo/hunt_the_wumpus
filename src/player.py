@@ -1,8 +1,8 @@
 from __future__ import annotations
-from cave import Room
-from entity import Entity
-from wumpus import Wumpus
-import utils
+from src.cave import Room
+from src.entity import Entity
+from src.wumpus import Wumpus
+import src.utils as utils
 
 class Player(Entity):
   def __init__(self, name, arrows:int, initial_position: Room):

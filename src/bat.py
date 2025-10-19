@@ -1,10 +1,10 @@
 from __future__ import annotations
-import config
-from cave import Room
-from entity import Entity
+import src.config as config
+from src.cave import Room
+from src.entity import Entity
 import random
 import math
-import utils
+import src.utils as utils
 
 class Bat(Entity):
   def __init__(self, initial_position:Room):

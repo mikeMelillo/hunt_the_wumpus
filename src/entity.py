@@ -1,5 +1,5 @@
 from __future__ import annotations
-from cave import Room
+from src.cave import Room
 
 class Entity:
   def __init__(self, initial_position:Room):

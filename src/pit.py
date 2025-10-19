@@ -1,8 +1,8 @@
 from __future__ import annotations
-from player import Player
-from cave import Room
-from entity import Entity
-import utils
+from src.player import Player
+from src.cave import Room
+from src.entity import Entity
+import src.utils as utils
 
 class Pit(Entity):
   def __init__(self, initial_position:Room):
