@@ -14,5 +14,5 @@ class Bat(Entity):
     utils.print_style("Who knows where the bat will take you...", "WARNING")
     if config.DEBUG_MODE:
       utils.print_style(f"Potential rooms... {empty_rooms}", "DEBUG")
-    roll_room = empty_rooms[ math.floor(random.random() * len(empty_rooms)) ]
+    roll_room = empty_rooms[ math.floor(random.random() * (len(empty_rooms)-1)) ]
     player.position = roll_room

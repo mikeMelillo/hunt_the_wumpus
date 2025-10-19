@@ -9,9 +9,10 @@ from src.cave import Room
 def rooms():
     """Fixture to provide a list of Room objects for tests."""
     return [
-        Room(0, [1,2]),
-        Room(1, [0,2]),
-        Room(2, [0,1]),
+        Room(0, [1,2,3]),
+        Room(1, [0,2,3]),
+        Room(2, [0,1,3]),
+        Room(3, [0,1,2]),
     ]
 
 @pytest.fixture
@@ -32,13 +33,12 @@ def test_bat_initialization(bat, rooms):
     # We just need to assert its properties.
     assert bat.position is rooms[1]
 
-def test_move_player(bat, player, rooms, monkeypatch):
+def test_move_player(bat, player, rooms):
     """
     Tests that a bat moves a player to a new room from the provided list.
-    Uses monkeypatch to make random.choice predictable.
     """
     initial_player_position = player.position
-    empty_rooms = [room for room in rooms if room is not bat.position]
+    empty_rooms = [room for room in rooms if room is not bat.position and room is not player.position]
     bat.move_player(player, empty_rooms)
     
     assert player.position is not initial_player_position

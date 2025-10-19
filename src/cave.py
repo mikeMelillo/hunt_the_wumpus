@@ -15,12 +15,15 @@ def assign_special_name():
   return rand_val > 0.75
 
 class Room: 
-  def __init__(self, index: int, neighbors: list[int]):
+  def __init__(self, index: int, neighbors: list[int], override_special: str = ""):
     self.index = index
     self.adjacent_rooms = neighbors
     self.charged = False
     if assign_special_name() and len(special_room_names) > 0:
       self.name = special_room_names.pop()
+      self.charged = True
+    elif override_special != "":
+      self.name = override_special
       self.charged = True
     else:
       self.name = default_room_name
